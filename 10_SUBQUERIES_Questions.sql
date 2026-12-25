@@ -75,6 +75,8 @@ where exists
 --     Tables: Departments, Students
 
 
+
+
 -- Q8. [Medium] Find the second-highest teacher salary (SecondHighest) using MAX and a subquery.
 --     No TOP, no OFFSET.
 --     Table: Teachers
