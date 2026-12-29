@@ -73,6 +73,10 @@ where exists
 -- Q7. [Medium] Show every department's DeptName and how many students it has (StudentCount), using a
 --     subquery inside the SELECT list (no JOIN, no GROUP BY). Departments with no students must show 0.
 --     Tables: Departments, Students
+select DeptName
+from Departments d
+where d.DeptId exists
+(select count(*) as StudentCount from students)
 
 
 
@@ -80,7 +84,9 @@ where exists
 -- Q8. [Medium] Find the second-highest teacher salary (SecondHighest) using MAX and a subquery.
 --     No TOP, no OFFSET.
 --     Table: Teachers
-
+SELECT MAX(Salary) AS SecondHighest
+FROM Teachers
+WHERE Salary < (SELECT MAX(Salary) FROM Teachers);
 
 -- Q9. [Complex] Show the teachers who earn more than the average salary of their OWN department:
 --     FirstName, DeptId and Salary. (Hint: correlated subquery.) What happens to the teachers
@@ -137,7 +143,9 @@ where exists
 
 -- HW6. [Medium] Which departments have no teachers at all? Show DeptCode and DeptName. Use NOT EXISTS.
 --      Tables: Departments, Teachers
-
+select DeptCode ,DeptName
+from Departments d
+where  not exists(select 1 from Teachers t WHERE t.DeptId = d.DeptId )
 
 -- HW7. [Medium] Which departments have no students? Show DeptCode and DeptName, using NOT IN.
 --      Is NOT IN safe here? Check whether Students.DeptId can be NULL.
