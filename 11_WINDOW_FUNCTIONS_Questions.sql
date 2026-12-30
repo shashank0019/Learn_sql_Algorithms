@@ -1,4 +1,4 @@
-/* =====================================================================
+ 0/* =====================================================================
    11. WINDOW FUNCTIONS
    ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD,
    SUM / AVG / COUNT / MIN / MAX with OVER
@@ -113,8 +113,10 @@ where deptid =5;
 --      Use DENSE_RANK inside a CTE. Two teachers should appear.
 --      What goes wrong if you use ROW_NUMBER instead?
 --      Table: Teachers
-selct  FirstName ,ExperienceYears
-
+with cte as(
+select  FirstName, ExperienceYears,dense_rank() over(order by ExperienceYears desc) as exp from teachers
+)
+select * from cte where exp =3;
 
 
 /* ---------------------------------------------------------------------

@@ -11,6 +11,8 @@ begin
 delete from departments where deptid = @deptid
 insert into departments values(@Deptid,@deptname,@DeptCode,@Block,@establishedyear)
 select * from departments
+select * from teachers
+
 
 end
 

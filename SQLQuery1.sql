@@ -7,3 +7,5 @@ select * from Teachers
 select Avg(salary) as avfff
 from Teachers
 group by DeptId
+
+
